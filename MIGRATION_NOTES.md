@@ -20,7 +20,7 @@
   server-rendered. Do not pin `flat_pack/heroicons` or register `flat-pack--icon`.
 - Dummy and `gemfiles/without_terms.gemfile` omit Terms and Publishable.
   Agree-before-onboarding is tested once Terms ships a core 7 tag.
-- Dummy Puma `8.1.1` and msgpack `>= 1.8.7`
+- Dummy Puma `8.1.2` and msgpack `>= 1.8.7`
 - Public RubyGems and GitHub access for dependency installation
 
 ## 0.12.1 Users sign-up

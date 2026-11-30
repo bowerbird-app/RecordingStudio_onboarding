@@ -4,7 +4,7 @@ require "test_helper"
 
 class RecordingStudioOnboardingTest < Minitest::Test
   def test_version_matches_release
-    assert_equal "0.12.1", ::RecordingStudioOnboarding::VERSION
+    assert_equal "0.12.2", ::RecordingStudioOnboarding::VERSION
   end
 
   def test_async_provisioning_api_is_public
@@ -91,9 +91,9 @@ class RecordingStudioOnboardingTest < Minitest::Test
     ].each do |name, requirement, repo, tag, extra|
       assert_github_pin(gemfile, name, requirement, [repo, tag], extra)
     end
-    assert_includes gemfile, 'gem "puma", "8.1.1"'
+    assert_includes gemfile, 'gem "puma", "8.1.2"'
     assert_includes gemfile, 'gem "msgpack", ">= 1.8.7"'
-    assert_includes lock, "puma (8.1.1)"
+    assert_includes lock, "puma (8.1.2)"
     assert_includes lock, "msgpack (1.8.7)"
     refute_includes lock, "puma (8.0.2)"
     refute_includes lock, "msgpack (1.8.5)"
@@ -139,7 +139,7 @@ class RecordingStudioOnboardingTest < Minitest::Test
       gemfile, "recording_studio_notifications_email", "~> 0.5",
       ["bowerbird-app/RecordingStudio_notifications_email", "v0.5.4"]
     )
-    assert_includes lock, "puma (8.1.1)"
+    assert_includes lock, "puma (8.1.2)"
     assert_includes lock, "msgpack (1.8.7)"
     refute_includes lock, "msgpack (1.8.5)"
   end

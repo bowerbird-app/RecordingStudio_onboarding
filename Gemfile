@@ -25,7 +25,7 @@ gem "recording_studio_trashable", "~> 1.3",
 gem "recording_studio_user", "~> 0.42", github: "bowerbird-app/RecordingStudio_users", tag: "v0.42.1"
 
 gem "devise"
-gem "puma", "8.1.1"
+gem "puma", "8.1.2"
 gem "sprockets-rails"
 
 group :development, :test do

@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-11-30
+
+### Changed
+- The admin completion rate widget sets `metadata[:unit_label]` to `%`, so
+  Recording Studio Admin shows the percent unit next to the number.
+- Root, dummy, and without-terms bundles pin Puma `8.1.2`. `rack` moves to
+  `3.2.9`, `rack-protection` moves to `4.2.2`, `net-ssh` moves to `7.3.10`,
+  and the dummy Brakeman lock moves to `8.1.1`.
+- `.ruby-version` is `3.3.14`, the Ruby CI already installs for `3.3`.
+  Brakeman 8.1.1 flags `3.3.6` for CVE-2026-132825.
+
+### Upgrade notes
+- No onboarding migration. Admin `2.20` already renders
+  `metadata[:unit_label]`. The completion rate card now reads as a percent.
+- Hosts that copied the dummy Puma pin `8.1.1` should move to `8.1.2`.
+- Local Ruby should be `3.3.14` to match `.ruby-version`. CI's `3.3` selector
+  already resolves to that patch.
+
 ## [0.12.1] - 2026-11-20
 
 ### Fixed
@@ -625,7 +643,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.1...HEAD
+[Unreleased]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.2...HEAD
+[0.12.2]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.10.0...v0.11.0
