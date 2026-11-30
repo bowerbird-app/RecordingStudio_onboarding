@@ -23,6 +23,7 @@ module RecordingStudioOnboarding
 
         ((FlowRun.where(status: "completed").count.to_f / total) * 100).round(1)
       end
+      metadata unit_label: "%"
       hide_change
       hide_period
       blast_radius :site
