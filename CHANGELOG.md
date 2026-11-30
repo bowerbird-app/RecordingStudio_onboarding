@@ -12,10 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The admin completion rate widget sets `metadata[:unit_label]` to `%`, so
   Recording Studio Admin shows the percent unit next to the number.
+- Root, dummy, and without-terms bundles pin Puma `8.1.2`. `rack` moves to
+  `3.2.9`, `rack-protection` moves to `4.2.2`, `net-ssh` moves to `7.3.10`,
+  and the dummy Brakeman lock moves to `8.1.1`.
+- `.ruby-version` is `3.3.14`, the Ruby CI already installs for `3.3`.
+  Brakeman 8.1.1 flags `3.3.6` for CVE-2026-132825.
 
 ### Upgrade notes
-- No migration and no host code change. Admin `2.20` already renders
+- No onboarding migration. Admin `2.20` already renders
   `metadata[:unit_label]`. The completion rate card now reads as a percent.
+- Hosts that copied the dummy Puma pin `8.1.1` should move to `8.1.2`.
+- Local Ruby should be `3.3.14` to match `.ruby-version`. CI's `3.3` selector
+  already resolves to that patch.
 
 ## [0.12.1] - 2026-11-20
 
