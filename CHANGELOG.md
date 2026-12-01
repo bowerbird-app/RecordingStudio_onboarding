@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Run and provisioning admin times use `l`. The step progress label uses
   `number_with_delimiter`.
 
+### Changed
+- Root, dummy, and without-terms lockfiles move `websocket-driver` to `0.9.1`
+  and `websocket-extensions` to `0.3.0` (GHSA-pf93-24xc-xgxc).
+
 ### Upgrade notes
 - No migration and no new gem dependency. English screens stay the same.
 - Put translations in the host `config/locales`. This gem does not ship other
