@@ -11,7 +11,7 @@
   sign-up can send its confirmation code. The gem does not depend on them.
 - RecordingStudio_metrics `v0.10.0`
 - Accessible dummy tag `v0.58.0`, Attachable `v0.34.0`, Admin `v2.20.0`,
-  Dashboard `v0.6.0` (dummy only; the gem does not depend on it),
+  Dashboard `v0.8.0` (dummy only; the gem does not depend on it),
   API `v1.21.2` (`require: false`), Moveable `v6.1.0` (`require: false`),
   Icons `v0.5.0` (`require: false`), Cache `v0.8.0`, Logs `v0.9.0`,
   Trashable `v1.3.0` (dummy `purge_at` column; kept rows use `Recording.kept`),
@@ -22,6 +22,19 @@
   Agree-before-onboarding is tested once Terms ships a core 7 tag.
 - Dummy Puma `8.1.2` and msgpack `>= 1.8.7`
 - Public RubyGems and GitHub access for dependency installation
+
+## 0.13.1 Dashboard copy keys
+
+- No migration. The gem still does not depend on Dashboard. The gemspec
+  `recording_studio` range is unchanged.
+- Dummy pins Dashboard `v0.8.0`. Row and widget copy is a Symbol or a dotted
+  String. Dashboard stores the key and calls `I18n.t` with no scope when it
+  renders. A sentence raises `ArgumentError`.
+- The widget catalog title and description are
+  `recording_studio.onboarding.dashboard.setup_widget.title` and
+  `.description`. English is "Setup checklist" and "Remaining setup items".
+- A host row title goes in the host locale file. The dummy studio row uses
+  `dashboards.studio.setup` ("Finish your studio").
 
 ## 0.13.0 Interface copy
 
