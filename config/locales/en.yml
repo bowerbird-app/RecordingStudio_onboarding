@@ -1,0 +1,145 @@
+# English interface copy for Recording Studio Onboarding.
+# Hosts add other languages under the same recording_studio.onboarding keys.
+# This gem does not ship those locales, and it does not translate stored content.
+
+en:
+  recording_studio:
+    onboarding:
+      chrome:
+        back: "Back"
+        skip: "Skip"
+      controls:
+        continue: "Continue"
+      progress:
+        step_of: "Step %{current} of %{total}"
+      run:
+        finished: "Flow %{flow} is %{status}."
+      setup_items:
+        empty: "Nothing left. Nice work."
+      setup_widget:
+        see_your_setup: "See your setup"
+      card_shell:
+        title: "Onboarding"
+      checklists:
+        default_title: "Your setup"
+        subtitles:
+          remaining: "What to do next."
+          complete: "You're all set."
+          not_applicable: "Nothing here applies to you."
+      flashes:
+        step_not_skippable: "step is not skippable"
+      admin:
+        layout_title: "Onboarding admin"
+        blank: "—"
+        flashes:
+          run_reset: "Run reset to the first step."
+          run_restarted: "Started a new run."
+          provisioning_retried: "Provisioning retried."
+          retry_only_failed: "Only failed executions can be retried."
+          lookup_no_account: "No account uses that email."
+          lookup_checklist_missing: "That checklist is not registered."
+          lookup_workspace: "This checklist follows a workspace. Open Your setup from that workspace."
+        previews:
+          document_title: "Preview · %{flow} / %{step}"
+          title: "Card preview"
+          subtitle: "%{flow} · %{step} (writes nothing)"
+        provisioning_show:
+          document_title: "Provisioning %{id}"
+          title: "Provisioning execution"
+          subtitle: "%{provisioner} · %{status}"
+          uuid: "UUID:"
+          idempotency_key: "Idempotency key:"
+          actor: "Actor:"
+          subject: "Subject:"
+          started: "Started:"
+          completed: "Completed:"
+          failure_title: "Failure details"
+          retry: "Retry"
+        runs_show:
+          document_title: "Run %{id}"
+          title: "Flow run"
+          subtitle: "%{flow} · %{status}"
+          uuid: "UUID:"
+          scope: "Scope:"
+          actor: "Actor:"
+          current_step: "Current step:"
+          started: "Started:"
+          completed: "Completed:"
+          dismissed: "Dismissed:"
+          reset: "Reset"
+          restart: "Restart"
+          timeline_title: "Step timeline"
+          timeline_subtitle: "Who, when, completed or skipped"
+          progress_line: "viewed %{viewed} · acted %{acted} · by %{actor} %{id}"
+          no_progress: "No step progress yet."
+        setup_lookup:
+          title: "Look up setup"
+          subtitle: "One account at a time."
+          email: "Email"
+          checklist: "Checklist"
+          submit: "Look up"
+          alert_title: "Look up"
+        section:
+          title: "Onboarding"
+          subtitle: "Flows, card previews, runs, funnel, provisioning, and setup"
+          flows: "Flows"
+          previews: "Card previews"
+          runs: "Runs"
+          funnel: "Drop-off funnel"
+          provisioning: "Provisioning"
+          checklists: "Setup checklists"
+          setup_lookup: "Look up setup"
+        screens:
+          flows:
+            title: "Onboarding flows"
+            subtitle: "Registered flows and run counts by status"
+            summary: "Registered flows"
+          previews:
+            title: "Card previews"
+            subtitle: "Render any step in the card shell without writing runs"
+            preview: "Preview"
+          runs:
+            title: "Flow runs"
+            subtitle: "Filter and inspect onboarding runs"
+            summary: "Runs"
+            view: "View"
+            reset: "Reset"
+            reset_confirm: "Reset this run to the first step?"
+            restart: "Restart"
+            restart_confirm: "Dismiss this run and start a new one?"
+          funnel:
+            title: "Drop-off funnel"
+            subtitle: "Step reach, continuation, dismissals, and median time"
+            summary: "Completion rate %"
+            chart_title: "Reached per step"
+            series_reached: "Reached"
+          provisioning:
+            title: "Provisioning executions"
+            subtitle: "Idempotent provisioner runs and failures"
+            summary: "Executions"
+            view: "View"
+            retry: "Retry"
+            retry_confirm: "Retry this failed provisioning execution?"
+          checklists:
+            title: "Setup checklists"
+            subtitle: "Registered checklists and the line each item shows"
+            summary: "Checklist items"
+        resources:
+          runs:
+            title: "Onboarding runs"
+            reset: "Reset"
+            restart: "Restart"
+          provisioning:
+            title: "Provisioning"
+            retry: "Retry"
+        widgets:
+          open_runs:
+            title: "Open runs"
+            info: "Pending or in-progress onboarding runs."
+          completion_rate:
+            title: "Completion rate"
+            info: "Completed runs as a percentage of all runs."
+            unit_label: "%"
+          failed_provisions:
+            title: "Failed provisions"
+            info: "Provisioning executions that need a retry."

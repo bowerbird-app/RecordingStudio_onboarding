@@ -1,31 +1,67 @@
-<% content_for :title, "Run #{@run.id}" %>
+<% blank = t("recording_studio.onboarding.admin.blank") %>
+<% content_for :title, t("recording_studio.onboarding.admin.runs_show.document_title", id: @run.id) %>
 
 <%= render FlatPack::Stack::Component.new(gap: :lg) do %>
   <%= render FlatPack::PageTitle::Component.new(
-    title: "Flow run",
-    subtitle: "#{@run.flow_key} · #{@run.status}"
+    title: t("recording_studio.onboarding.admin.runs_show.title"),
+    subtitle: t(
+      "recording_studio.onboarding.admin.runs_show.subtitle",
+      flow: @run.flow_key,
+      status: @run.status
+    )
   ) %>
 
   <%= render FlatPack::Stack::Component.new(gap: :sm, data: { testid: "onboarding-admin-run" }) do %>
-    <p><strong>UUID:</strong> <%= @run.id %></p>
-    <p><strong>Scope:</strong> <%= @run.scope_type %> <%= @run.scope_id %></p>
-    <p><strong>Actor:</strong> <%= @run.initiating_actor_type %> <%= @run.initiating_actor_id %></p>
-    <p><strong>Current step:</strong> <%= @run.current_step_key %></p>
-    <p><strong>Started:</strong> <%= @run.started_at %></p>
-    <p><strong>Completed:</strong> <%= @run.completed_at || "—" %></p>
-    <p><strong>Dismissed:</strong> <%= @run.dismissed_at || "—" %></p>
+    <p><strong><%= t("recording_studio.onboarding.admin.runs_show.uuid") %></strong> <%= @run.id %></p>
+    <p>
+      <strong><%= t("recording_studio.onboarding.admin.runs_show.scope") %></strong>
+      <%= @run.scope_type %> <%= @run.scope_id %>
+    </p>
+    <p>
+      <strong><%= t("recording_studio.onboarding.admin.runs_show.actor") %></strong>
+      <%= @run.initiating_actor_type %> <%= @run.initiating_actor_id %>
+    </p>
+    <p>
+      <strong><%= t("recording_studio.onboarding.admin.runs_show.current_step") %></strong>
+      <%= @run.current_step_key %>
+    </p>
+    <p>
+      <strong><%= t("recording_studio.onboarding.admin.runs_show.started") %></strong>
+      <%= l(@run.started_at) if @run.started_at %>
+    </p>
+    <p>
+      <strong><%= t("recording_studio.onboarding.admin.runs_show.completed") %></strong>
+      <%= @run.completed_at ? l(@run.completed_at) : blank %>
+    </p>
+    <p>
+      <strong><%= t("recording_studio.onboarding.admin.runs_show.dismissed") %></strong>
+      <%= @run.dismissed_at ? l(@run.dismissed_at) : blank %>
+    </p>
   <% end %>
 
   <%= render FlatPack::Cluster::Component.new(gap: :md) do %>
     <%= form_with url: reset_admin_run_path(@run), method: :post, class: "inline-flex" do %>
-      <%= render FlatPack::Button::Component.new(text: "Reset", style: :secondary, type: "submit", size: :md) %>
+      <%= render FlatPack::Button::Component.new(
+        text: t("recording_studio.onboarding.admin.runs_show.reset"),
+        style: :secondary,
+        type: "submit",
+        size: :md
+      ) %>
     <% end %>
     <%= form_with url: restart_admin_run_path(@run), method: :post, class: "inline-flex" do %>
-      <%= render FlatPack::Button::Component.new(text: "Restart", style: :primary, type: "submit", size: :md) %>
+      <%= render FlatPack::Button::Component.new(
+        text: t("recording_studio.onboarding.admin.runs_show.restart"),
+        style: :primary,
+        type: "submit",
+        size: :md
+      ) %>
     <% end %>
   <% end %>
 
-  <%= render FlatPack::PageTitle::Component.new(title: "Step timeline", subtitle: "Who, when, completed or skipped") %>
+  <%= render FlatPack::PageTitle::Component.new(
+    title: t("recording_studio.onboarding.admin.runs_show.timeline_title"),
+    subtitle: t("recording_studio.onboarding.admin.runs_show.timeline_subtitle")
+  ) %>
 
   <% if @step_progresses.any? %>
     <%= render FlatPack::List::Component.new(divider: true) do %>
@@ -34,15 +70,19 @@
           <%= render FlatPack::Stack::Component.new(gap: :sm) do %>
             <span><%= progress.step_key %> · <%= progress.status %></span>
             <span>
-              viewed <%= progress.first_viewed_at || "—" %>
-              · acted <%= progress.acted_at || "—" %>
-              · by <%= progress.acted_by_type || "—" %> <%= progress.acted_by_id || "" %>
+              <%= t(
+                "recording_studio.onboarding.admin.runs_show.progress_line",
+                viewed: progress.first_viewed_at ? l(progress.first_viewed_at) : blank,
+                acted: progress.acted_at ? l(progress.acted_at) : blank,
+                actor: progress.acted_by_type || blank,
+                id: progress.acted_by_id || ""
+              ) %>
             </span>
           <% end %>
         <% end %>
       <% end %>
     <% end %>
   <% else %>
-    <p>No step progress yet.</p>
+    <p><%= t("recording_studio.onboarding.admin.runs_show.no_progress") %></p>
   <% end %>
 <% end %>

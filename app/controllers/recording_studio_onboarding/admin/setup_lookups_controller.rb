@@ -29,11 +29,11 @@ module RecordingStudioOnboarding
       end
 
       def lookup_message(actor, definition)
-        return "No account uses that email." if actor.nil?
-        return "That checklist is not registered." if definition.nil?
+        return t("recording_studio.onboarding.admin.flashes.lookup_no_account") if actor.nil?
+        return t("recording_studio.onboarding.admin.flashes.lookup_checklist_missing") if definition.nil?
         return if definition.scope == :user
 
-        "This checklist follows a workspace. Open Your setup from that workspace."
+        t("recording_studio.onboarding.admin.flashes.lookup_workspace")
       end
 
       def find_actor(email)

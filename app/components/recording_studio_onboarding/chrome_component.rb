@@ -53,14 +53,16 @@ module RecordingStudioOnboarding
     def skip_link
       return empty_slot unless show_skip?
 
-      text_control(action: :skip, testid: "control-skip", align: :end) { "Skip" }
+      text_control(action: :skip, testid: "control-skip", align: :end) do
+        I18n.t("recording_studio.onboarding.chrome.skip")
+      end
     end
 
     def back_label
       safe_join(
         [
           render(FlatPack::Shared::IconComponent.new(name: "chevron-left", size: :sm)),
-          "Back"
+          I18n.t("recording_studio.onboarding.chrome.back")
         ]
       )
     end

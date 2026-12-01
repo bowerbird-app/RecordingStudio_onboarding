@@ -16,7 +16,7 @@ module RecordingStudioOnboarding
           RecordingStudioOnboarding.reset(@run, actor: current_onboarding_actor)
           true
         end
-        redirect_to admin_run_path(@run), notice: "Run reset to the first step."
+        redirect_to admin_run_path(@run), notice: t("recording_studio.onboarding.admin.flashes.run_reset")
       end
 
       def restart
@@ -27,7 +27,7 @@ module RecordingStudioOnboarding
           new_run = RecordingStudioOnboarding.restart(@run, actor: current_onboarding_actor)
           true
         end
-        redirect_to admin_run_path(new_run), notice: "Started a new run."
+        redirect_to admin_run_path(new_run), notice: t("recording_studio.onboarding.admin.flashes.run_restarted")
       end
 
       private

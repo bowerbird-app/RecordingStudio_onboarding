@@ -7,11 +7,11 @@ module RecordingStudioOnboarding
   class ChecklistDefinition
     SCOPES = FlowDefinition::SCOPES
 
-    DEFAULT_TITLE = "Your setup"
-    DEFAULT_SUBTITLES = {
-      remaining: "What to do next.",
-      complete: "You're all set.",
-      not_applicable: "Nothing here applies to you."
+    DEFAULT_TITLE_KEY = "recording_studio.onboarding.checklists.default_title"
+    SUBTITLE_KEYS = {
+      remaining: "recording_studio.onboarding.checklists.subtitles.remaining",
+      complete: "recording_studio.onboarding.checklists.subtitles.complete",
+      not_applicable: "recording_studio.onboarding.checklists.subtitles.not_applicable"
     }.freeze
 
     attr_reader :key, :items
@@ -57,7 +57,7 @@ module RecordingStudioOnboarding
     end
 
     def title(value = nil)
-      return @title || DEFAULT_TITLE if value.nil?
+      return @title || self.class.default_title if value.nil?
 
       raise ArgumentError, "title is required" if value.blank?
 
@@ -85,8 +85,12 @@ module RecordingStudioOnboarding
       rendered.to_s
     end
 
+    def self.default_title
+      I18n.t(DEFAULT_TITLE_KEY)
+    end
+
     def self.default_subtitle(status)
-      DEFAULT_SUBTITLES.fetch(subtitle_state(status))
+      I18n.t(SUBTITLE_KEYS.fetch(subtitle_state(status)))
     end
 
     def self.subtitle_state(status)

@@ -4,8 +4,8 @@ module RecordingStudioOnboarding
   module Admin
     class RunsScreen < RecordingStudioAdmin::Screen
       key "onboarding_runs"
-      title "Flow runs"
-      subtitle "Filter and inspect onboarding runs"
+      title { I18n.t("recording_studio.onboarding.admin.screens.runs.title") }
+      subtitle { I18n.t("recording_studio.onboarding.admin.screens.runs.subtitle") }
       blast_radius :site
 
       query { |_context| FlowRun.order(started_at: :desc) }
@@ -21,7 +21,7 @@ module RecordingStudioOnboarding
       filter_presentation :modal, inline_count: 2
 
       summary do
-        label "Runs"
+        label { I18n.t("recording_studio.onboarding.admin.screens.runs.summary") }
         change_good_when :up
       end
 
@@ -34,17 +34,17 @@ module RecordingStudioOnboarding
         column :started_at
         column :completed_at
         action :view,
-               text: "View",
+               text: -> { I18n.t("recording_studio.onboarding.admin.screens.runs.view") },
                url: ->(row, _ctx) { RecordingStudioOnboarding::Admin::Paths.admin_run_path(row) }
         action :reset,
-               text: "Reset",
+               text: -> { I18n.t("recording_studio.onboarding.admin.screens.runs.reset") },
                method: :post,
-               confirm: "Reset this run to the first step?",
+               confirm: -> { I18n.t("recording_studio.onboarding.admin.screens.runs.reset_confirm") },
                url: ->(row, _ctx) { RecordingStudioOnboarding::Admin::Paths.admin_reset_run_path(row) }
         action :restart,
-               text: "Restart",
+               text: -> { I18n.t("recording_studio.onboarding.admin.screens.runs.restart") },
                method: :post,
-               confirm: "Dismiss this run and start a new one?",
+               confirm: -> { I18n.t("recording_studio.onboarding.admin.screens.runs.restart_confirm") },
                url: ->(row, _ctx) { RecordingStudioOnboarding::Admin::Paths.admin_restart_run_path(row) }
         paginate per_page: 25
       end

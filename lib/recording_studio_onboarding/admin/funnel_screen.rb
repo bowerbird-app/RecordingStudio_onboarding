@@ -4,8 +4,8 @@ module RecordingStudioOnboarding
   module Admin
     class FunnelScreen < RecordingStudioAdmin::Screen
       key "onboarding_funnel"
-      title "Drop-off funnel"
-      subtitle "Step reach, continuation, dismissals, and median time"
+      title { I18n.t("recording_studio.onboarding.admin.screens.funnel.title") }
+      subtitle { I18n.t("recording_studio.onboarding.admin.screens.funnel.subtitle") }
       blast_radius :site
 
       query do |context|
@@ -25,20 +25,20 @@ module RecordingStudioOnboarding
              options: -> { RecordingStudioOnboarding.configuration.flows.keys.map(&:to_s) }
 
       summary do
-        label "Completion rate %"
+        label { I18n.t("recording_studio.onboarding.admin.screens.funnel.summary") }
         value { |context| RecordingStudioOnboarding::Admin.funnel_for(context).completion_rate }
         hide_change
         hide_period
       end
 
       chart do
-        title "Reached per step"
+        title { I18n.t("recording_studio.onboarding.admin.screens.funnel.chart_title") }
         type :bar
         series do |context|
           rows = Array(context.query_result&.relation)
           [
             {
-              name: "Reached",
+              name: I18n.t("recording_studio.onboarding.admin.screens.funnel.series_reached"),
               data: rows.map { |row| { x: row.step_key, y: row.reached } }
             }
           ]

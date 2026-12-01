@@ -66,7 +66,9 @@ module RecordingStudioOnboarding
 
       def skip!
         step = @run.current_step
-        raise ArgumentError, "step is not skippable" if step && !step.skippable?
+        if step && !step.skippable?
+          raise ArgumentError, I18n.t("recording_studio.onboarding.flashes.step_not_skippable")
+        end
 
         mark_step!(:skipped)
         instrument_step("step.skipped")

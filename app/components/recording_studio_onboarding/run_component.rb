@@ -68,11 +68,19 @@ module RecordingStudioOnboarding
       content_tag(:div, class: "flex flex-col gap-3 text-sm", data: { testid: "onboarding-run-finished" }) do
         safe_join(
           [
-            content_tag(:p, "Flow #{@run.flow_key} is #{@run.status}."),
+            content_tag(:p, finished_text),
             content_tag(:div, "", data: { onboarding_event: event, run_id: @run.id, flow_key: @run.flow_key })
           ]
         )
       end
+    end
+
+    def finished_text
+      I18n.t(
+        "recording_studio.onboarding.run.finished",
+        flow: @run.flow_key,
+        status: @run.status
+      )
     end
   end
 end

@@ -28,7 +28,7 @@ module RecordingStudioOnboarding
     def applicable? = applicable
 
     def title
-      checklist_definition&.title || ChecklistDefinition::DEFAULT_TITLE
+      checklist_definition&.title || ChecklistDefinition.default_title
     end
 
     def subtitle

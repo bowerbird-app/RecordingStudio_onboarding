@@ -5,16 +5,16 @@ module RecordingStudioOnboarding
     class RunsResource < RecordingStudioAdmin::Resource
       key "onboarding_runs"
       section "onboarding"
-      title "Onboarding runs"
+      title { I18n.t("recording_studio.onboarding.admin.resources.runs.title") }
       blast_radius :site
 
       action :reset,
-             text: "Reset",
+             text: -> { I18n.t("recording_studio.onboarding.admin.resources.runs.reset") },
              method: :post,
              required_role: :admin,
              url: ->(row, _ctx) { RecordingStudioOnboarding::Admin::Paths.admin_reset_run_path(row) }
       action :restart,
-             text: "Restart",
+             text: -> { I18n.t("recording_studio.onboarding.admin.resources.runs.restart") },
              method: :post,
              required_role: :admin,
              url: ->(row, _ctx) { RecordingStudioOnboarding::Admin::Paths.admin_restart_run_path(row) }

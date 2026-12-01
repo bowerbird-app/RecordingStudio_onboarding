@@ -25,6 +25,7 @@ module RecordingStudioOnboarding
 
     def widget_type
       {
+        # Catalog title and description stay strings. Dashboard does not call them.
         component: SetupWidget, title: "Setup checklist", description: "Remaining setup items",
         default_span: 6, supported_spans: [6, 12],
         options: %i[checklist link subject show_complete], empty: :hide

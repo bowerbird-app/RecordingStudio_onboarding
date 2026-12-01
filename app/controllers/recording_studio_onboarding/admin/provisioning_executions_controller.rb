@@ -13,7 +13,8 @@ module RecordingStudioOnboarding
 
         perform_retry!
         @execution.reload
-        redirect_to admin_provisioning_execution_path(@execution), notice: "Provisioning retried."
+        redirect_to admin_provisioning_execution_path(@execution),
+                    notice: t("recording_studio.onboarding.admin.flashes.provisioning_retried")
       rescue StandardError => e
         redirect_to admin_provisioning_execution_path(@execution), alert: e.message
       end
@@ -41,7 +42,7 @@ module RecordingStudioOnboarding
       def redirect_not_failed
         redirect_to(
           admin_provisioning_execution_path(@execution),
-          alert: "Only failed executions can be retried."
+          alert: t("recording_studio.onboarding.admin.flashes.retry_only_failed")
         )
       end
 

@@ -4,14 +4,14 @@ module RecordingStudioOnboarding
   module Admin
     class ChecklistsScreen < RecordingStudioAdmin::Screen
       key "onboarding_checklists"
-      title "Setup checklists"
-      subtitle "Registered checklists and the line each item shows"
+      title { I18n.t("recording_studio.onboarding.admin.screens.checklists.title") }
+      subtitle { I18n.t("recording_studio.onboarding.admin.screens.checklists.subtitle") }
       blast_radius :site
 
       query { |_context| RecordingStudioOnboarding::Admin.checklist_rows }
 
       summary do
-        label "Checklist items"
+        label { I18n.t("recording_studio.onboarding.admin.screens.checklists.summary") }
         hide_change
         hide_period
       end
