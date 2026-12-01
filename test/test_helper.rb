@@ -15,6 +15,10 @@ require "active_support/time"
 Time.zone ||= "UTC"
 require "recording_studio_onboarding"
 
+onboarding_locale = File.expand_path("../config/locales/en.yml", __dir__)
+I18n.load_path << onboarding_locale unless I18n.load_path.include?(onboarding_locale)
+I18n.backend.load_translations(onboarding_locale)
+
 module BuildRecordHelper
   def build_record(type_name, id)
     type = Class.new do

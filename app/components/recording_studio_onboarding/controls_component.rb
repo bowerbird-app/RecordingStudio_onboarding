@@ -53,9 +53,7 @@ module RecordingStudioOnboarding
     end
 
     def position_for(control)
-      return :right if control == :continue
-
-      @button_positions.fetch(control, DEFAULT_POSITION)
+      control == :continue ? :right : @button_positions.fetch(control, DEFAULT_POSITION)
     end
 
     def full_region
@@ -93,8 +91,10 @@ module RecordingStudioOnboarding
     def render_control(control, full:)
       return unless control == :continue
 
-      control_button("Continue", :advance, style: :primary, full: full, testid: "control-advance")
+      control_button(continue_text, :advance, style: :primary, full: full, testid: "control-advance")
     end
+
+    def continue_text = I18n.t("recording_studio.onboarding.controls.continue")
 
     def control_button(label, action, style:, full:, testid:)
       return preview_button(label, style, testid, full) if @preview

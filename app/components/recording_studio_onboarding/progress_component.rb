@@ -46,8 +46,16 @@ module RecordingStudioOnboarding
         max: total,
         show_label: false,
         label_visible: false,
-        label: "Step #{current} of #{total}",
+        label: step_label(current, total),
         size: :md
+      )
+    end
+
+    def step_label(current, total)
+      I18n.t(
+        "recording_studio.onboarding.progress.step_of",
+        current: helpers.number_with_delimiter(current),
+        total: helpers.number_with_delimiter(total)
       )
     end
 

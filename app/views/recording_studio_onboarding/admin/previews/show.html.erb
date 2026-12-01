@@ -1,9 +1,17 @@
-<% content_for :title, "Preview · #{@run.flow_key} / #{@run.current_step_key}" %>
+<% content_for :title, t(
+  "recording_studio.onboarding.admin.previews.document_title",
+  flow: @run.flow_key,
+  step: @run.current_step_key
+) %>
 
 <%= render FlatPack::Stack::Component.new(gap: :lg, data: { testid: "onboarding-admin-preview" }) do %>
   <%= render FlatPack::PageTitle::Component.new(
-    title: "Card preview",
-    subtitle: "#{@run.flow_key} · #{@run.current_step_key} (writes nothing)"
+    title: t("recording_studio.onboarding.admin.previews.title"),
+    subtitle: t(
+      "recording_studio.onboarding.admin.previews.subtitle",
+      flow: @run.flow_key,
+      step: @run.current_step_key
+    )
   ) %>
 
   <%= render RecordingStudioOnboarding::CardShellComponent.new(run: @run, preview: true) do %>

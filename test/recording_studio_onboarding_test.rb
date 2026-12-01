@@ -4,7 +4,7 @@ require "test_helper"
 
 class RecordingStudioOnboardingTest < Minitest::Test
   def test_version_matches_release
-    assert_equal "0.12.2", ::RecordingStudioOnboarding::VERSION
+    assert_equal "0.13.0", ::RecordingStudioOnboarding::VERSION
   end
 
   def test_async_provisioning_api_is_public

@@ -4,14 +4,14 @@ module RecordingStudioOnboarding
   module Admin
     class FlowsScreen < RecordingStudioAdmin::Screen
       key "onboarding_flows"
-      title "Onboarding flows"
-      subtitle "Registered flows and run counts by status"
+      title { I18n.t("recording_studio.onboarding.admin.screens.flows.title") }
+      subtitle { I18n.t("recording_studio.onboarding.admin.screens.flows.subtitle") }
       blast_radius :site
 
       query { |_context| RecordingStudioOnboarding::Admin.flow_rows }
 
       summary do
-        label "Registered flows"
+        label { I18n.t("recording_studio.onboarding.admin.screens.flows.summary") }
         hide_change
         hide_period
       end

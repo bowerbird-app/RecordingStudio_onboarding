@@ -4,8 +4,8 @@ module RecordingStudioOnboarding
   module Admin
     class ProvisioningScreen < RecordingStudioAdmin::Screen
       key "onboarding_provisioning"
-      title "Provisioning executions"
-      subtitle "Idempotent provisioner runs and failures"
+      title { I18n.t("recording_studio.onboarding.admin.screens.provisioning.title") }
+      subtitle { I18n.t("recording_studio.onboarding.admin.screens.provisioning.subtitle") }
       blast_radius :site
 
       query { |_context| ProvisioningExecution.order(created_at: :desc) }
@@ -18,7 +18,7 @@ module RecordingStudioOnboarding
       filter_presentation :modal, inline_count: 2
 
       summary do
-        label "Executions"
+        label { I18n.t("recording_studio.onboarding.admin.screens.provisioning.summary") }
         change_good_when :up
       end
 
@@ -30,12 +30,12 @@ module RecordingStudioOnboarding
         column :started_at
         column :completed_at
         action :view,
-               text: "View",
+               text: -> { I18n.t("recording_studio.onboarding.admin.screens.provisioning.view") },
                url: ->(row, _ctx) { RecordingStudioOnboarding::Admin::Paths.admin_provisioning_path(row) }
         action :retry,
-               text: "Retry",
+               text: -> { I18n.t("recording_studio.onboarding.admin.screens.provisioning.retry") },
                method: :post,
-               confirm: "Retry this failed provisioning execution?",
+               confirm: -> { I18n.t("recording_studio.onboarding.admin.screens.provisioning.retry_confirm") },
                visible_if: ->(row, _ctx) { row.failed? },
                url: ->(row, _ctx) { RecordingStudioOnboarding::Admin::Paths.admin_retry_provisioning_path(row) }
         paginate per_page: 25

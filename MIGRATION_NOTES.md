@@ -23,6 +23,20 @@
 - Dummy Puma `8.1.2` and msgpack `>= 1.8.7`
 - Public RubyGems and GitHub access for dependency installation
 
+## 0.13.0 Interface copy
+
+- No migration. No dependency on `recording_studio_internationalization`.
+- English copy is `config/locales/en.yml` under `recording_studio.onboarding`.
+  Add another language in the host `config/locales` with the same keys. This
+  gem does not ship that file and does not add a locale switcher.
+- Checklist `title` and `subtitle` strings you set are still used as written.
+  Omit them and each request uses the locale defaults ("Your setup", "What to
+  do next.", "You're all set.", "Nothing here applies to you." in English).
+- `ChecklistDefinition::DEFAULT_TITLE` and `DEFAULT_SUBTITLES` are removed.
+- Item `next_step` text, saved setup rows, and failure details stay as stored.
+- Admin column headings and the dashboard catalog title (`Setup checklist` /
+  `Remaining setup items`) stay English until those gems call the values.
+
 ## 0.12.1 Users sign-up
 
 - No onboarding migration. Gemspec floors stay `recording_studio` `>= 7.0`,
@@ -109,7 +123,8 @@
 - Optional `title` and `subtitle` on `config.checklist`. Defaults are
   unchanged: "Your setup", "What to do next.", "You're all set.", and
   "Nothing here applies to you." A subtitle is one string, per-state text,
-  or a callable. Pass already translated text if you use I18n.
+  or a callable. A string you pass is used as written. From 0.13.0, omitted
+  defaults are looked up from the locale on each request.
 - The setup page sets `content_for :title` to the checklist title for the
   browser tab. It also sets `content_for :hide_layout_heading` so the default
   layout does not draw that heading a second time. A host layout that replaces

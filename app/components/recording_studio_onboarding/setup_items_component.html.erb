@@ -1,5 +1,5 @@
 <% if status.applicable? && status.remaining.empty? %>
-  <p>Nothing left. Nice work.</p>
+  <p><%= t("recording_studio.onboarding.setup_items.empty") %></p>
 <% elsif status.applicable? %>
   <%= render FlatPack::List::Component.new(**list_arguments) do %>
     <% status.remaining.each do |item| %>

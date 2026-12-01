@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-01
+
+### Added
+- English interface copy under `recording_studio.onboarding` in
+  `config/locales/en.yml`. A host adds another language with the same keys.
+  Run and provisioning admin times use `l`. The step progress label uses
+  `number_with_delimiter`.
+
+### Upgrade notes
+- No migration and no new gem dependency. English screens stay the same.
+- Put translations in the host `config/locales`. This gem does not ship other
+  locales and does not translate stored checklist rows, `next_step` text, or
+  failure details.
+- A checklist `title` or `subtitle` you set is still used as given. Omit them
+  and each request looks up the locale defaults.
+- `ChecklistDefinition::DEFAULT_TITLE` and `DEFAULT_SUBTITLES` are removed.
+- Admin column headings, humanized column names, and the dashboard catalog
+  title and description stay English. Recording Studio Admin prints
+  `column.title` without calling it. Dashboard stores the catalog strings.
+
 ## [0.12.2] - 2026-11-30
 
 ### Changed
@@ -643,7 +663,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.2...HEAD
+[Unreleased]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.2...v0.13.0
 [0.12.2]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.11.0...v0.12.0

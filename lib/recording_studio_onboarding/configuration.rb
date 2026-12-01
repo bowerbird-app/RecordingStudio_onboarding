@@ -98,7 +98,7 @@ module RecordingStudioOnboarding
     #
     #   config.checklist :studio do
     #     scope :user
-    #     title "Finish your studio" # optional, default "Your setup"
+    #     title "Finish your studio" # optional; omit to use the locale default
     #     subtitle remaining: "Here's what's left." # optional string, states, or callable
     #     item :profile,
     #       check: ->(actor, scope) { actor.email.present? },

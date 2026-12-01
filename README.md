@@ -242,15 +242,16 @@ URLs.
 
 `icon` is a FlatPack icon name. It defaults to `:queue_list`.
 
-`title` is the page heading and the browser tab. It defaults to "Your setup".
-`subtitle` is the line under that heading. Omit it and the page uses "What to do
-next." while items remain, "You're all set." when they are done, and "Nothing
-here applies to you." when the checklist does not apply. Set one string to use
-it for every state. Set `remaining:`, `complete:`, or `not_applicable:` for the
-states you want to change. A callable receives the status and returns the line.
-A block with no arguments returns one line for every state.
-Pass text you have already translated. This gem does not look up translation
-keys.
+`title` is the page heading and the browser tab. Omit it and each request looks
+up `recording_studio.onboarding.checklists.default_title` ("Your setup" in
+English). `subtitle` is the line under that heading. Omit it and the page looks
+up "What to do next." while items remain, "You're all set." when they are done,
+and "Nothing here applies to you." when the checklist does not apply. Set one
+string to use it for every state. Set `remaining:`, `complete:`, or
+`not_applicable:` for the states you want to change. A callable receives the
+status and returns the line. A block with no arguments returns one line for
+every state. A string you pass is used as given, so translate that string
+yourself. Item `next_step` lines are your content and stay as stored.
 
 The setup page lists only what is still left. Each row is the icon, the
 next-step line, and a link across the whole row. When nothing remains, the page
@@ -421,6 +422,24 @@ end
 Drop-off analytics (§25) are SQL aggregates over `FlowRun` + `StepProgress`
 (funnel reach, continuation %, completion/dismissal rates, median time-on-step).
 No separate analytics store.
+
+## Internationalization
+
+Buttons, labels, flashes, and admin chrome use `recording_studio.onboarding.*`
+keys. English is in `config/locales/en.yml`. Add another language in the host
+`config/locales` with the same keys. This gem does not ship other locales, does
+not add a locale switcher, and does not depend on
+`recording_studio_internationalization`.
+
+Copy is looked up on the request, not when the gem loads. Admin titles,
+subtitles, widget text, summary labels, and action labels are blocks that call
+`I18n.t`. Column headings stay strings, because Recording Studio Admin prints
+`column.title` without calling it. The dashboard catalog title and description
+(`Setup checklist`, `Remaining setup items`) stay strings, because Recording
+Studio Dashboard stores them and does not call them.
+
+Stored checklist rows, `next_step` text, and failure details are data. This gem
+does not translate them.
 
 ## Events
 
