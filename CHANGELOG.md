@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Admin column headings, humanized column names, and the dashboard catalog
   title and description stay English. Recording Studio Admin prints
   `column.title` without calling it. Dashboard stores the catalog strings.
+- Admin run and provisioning times use `l`, so they follow the locale's
+  default time format instead of `Time#to_s`.
 
 ## [0.12.2] - 2026-11-30
 

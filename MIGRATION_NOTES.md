@@ -36,6 +36,8 @@
 - Item `next_step` text, saved setup rows, and failure details stay as stored.
 - Admin column headings and the dashboard catalog title (`Setup checklist` /
   `Remaining setup items`) stay English until those gems call the values.
+- Admin run and provisioning times use `l`. English now uses the locale
+  default time format instead of `Time#to_s`.
 
 ## 0.12.1 Users sign-up
 
