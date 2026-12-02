@@ -29,3 +29,6 @@
 
 en:
   hello: "Hello world"
+  dashboards:
+    studio:
+      setup: "Finish your studio"

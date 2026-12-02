@@ -17,6 +17,26 @@ class SetupWidgetPageTest < ActionDispatch::IntegrationTest
     sign_in @user
   end
 
+  test "studio dashboard copy is a translation key and renders in English" do
+    assert_equal "0.8.0", RecordingStudioDashboard::VERSION
+
+    widget = RecordingStudioDashboard.registry.widget(:onboarding_setup)
+    assert_equal "recording_studio.onboarding.dashboard.setup_widget.title", widget.title
+    assert_equal "recording_studio.onboarding.dashboard.setup_widget.description", widget.description
+    assert_equal "Setup checklist", I18n.t(widget.title)
+    assert_equal "Remaining setup items", I18n.t(widget.description)
+
+    row = RecordingStudioDashboard.registry.dashboard(:studio).rows.find { |item| item.id == :setup }
+    assert_equal "dashboards.studio.setup", row.title
+    assert_nil row.description
+    assert_equal "Finish your studio", I18n.t(row.title)
+
+    get dashboard_path
+
+    assert_response :success
+    assert_select "[data-dashboard-row=setup] .fp-section-title.fp-on-backdrop", text: "Finish your studio"
+  end
+
   test "the seeded admin sees the remaining studio items on the dashboard" do
     status = RecordingStudioOnboarding.setup_status(:studio, actor: @user)
     refute status.complete?

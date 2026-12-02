@@ -18,6 +18,10 @@ en:
         empty: "Nothing left. Nice work."
       setup_widget:
         see_your_setup: "See your setup"
+      dashboard:
+        setup_widget:
+          title: "Setup checklist"
+          description: "Remaining setup items"
       card_shell:
         title: "Onboarding"
       checklists:

@@ -63,7 +63,7 @@ class LocalesTest < Minitest::Test
     I18n.available_locales = previous_locales if previous_locales
   end
 
-  def test_admin_column_titles_and_dashboard_catalog_stay_literal_strings
+  def test_admin_column_titles_stay_literal_strings
     Dir.glob(File.join(ROOT, "lib/recording_studio_onboarding/admin/*_screen.rb")).each do |path|
       File.read(path).scan(/column\s+:[a-z0-9_]+,\s*title:\s*([^,\n]+)/) do |match|
         title = Array(match).first.to_s.strip
@@ -71,10 +71,19 @@ class LocalesTest < Minitest::Test
         refute_includes title, "I18n.t", path
       end
     end
+  end
 
+  def test_dashboard_catalog_copy_is_an_absolute_translation_key
     registration = File.read(File.join(ROOT, "lib/recording_studio_onboarding/setup_widget_registration.rb"))
-    assert_includes registration, 'title: "Setup checklist"'
-    assert_includes registration, 'description: "Remaining setup items"'
+    title = "recording_studio.onboarding.dashboard.setup_widget.title"
+    description = "recording_studio.onboarding.dashboard.setup_widget.description"
+
+    assert_includes registration, %(title: "#{title}")
+    assert_includes registration, %(description: "#{description}")
+    refute_includes registration, 'title: "Setup checklist"'
+    refute_includes registration, 'description: "Remaining setup items"'
+    assert_equal "Setup checklist", I18n.t(title)
+    assert_equal "Remaining setup items", I18n.t(description)
   end
 
   private

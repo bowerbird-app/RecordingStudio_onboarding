@@ -24,8 +24,10 @@ class SetupWidgetTest < ViewComponent::TestCase
     widget = RecordingStudioDashboard.registry.widget(:onboarding_setup)
 
     assert_equal RecordingStudioOnboarding::SetupWidget, widget.component
-    assert_equal "Setup checklist", widget.title
-    assert_equal "Remaining setup items", widget.description
+    assert_equal "recording_studio.onboarding.dashboard.setup_widget.title", widget.title
+    assert_equal "recording_studio.onboarding.dashboard.setup_widget.description", widget.description
+    assert_equal "Setup checklist", I18n.t(widget.title)
+    assert_equal "Remaining setup items", I18n.t(widget.description)
     assert_equal %i[checklist link subject show_complete], widget.options
     assert_equal :hide, widget.empty_state.policy
     assert_nil RecordingStudioOnboarding::SetupWidget.register_dashboard_widget!

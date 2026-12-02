@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-01
+
+### Changed
+- The optional Dashboard widget registers its catalog title and description as
+  `recording_studio.onboarding.dashboard.setup_widget.title` and `.description`.
+  Dashboard 0.8 stores the key and calls `I18n.t` with no scope when the
+  dashboard renders. English stays "Setup checklist" and "Remaining setup items".
+- The dummy pins Recording Studio Dashboard `v0.8.0`. The studio row title is
+  the host key `dashboards.studio.setup`.
+
+### Upgrade notes
+- No migration. This gem still does not depend on Dashboard. The gemspec
+  `recording_studio` range is unchanged.
+- Hosts on Dashboard 0.8 pass a Symbol or a dotted String for row `title`,
+  `description`, action and button labels, empty messages, and
+  `Preparation.empty(message:)`. A sentence raises `ArgumentError`. Put the
+  English in the host locale file. Lookup is absolute.
+
 ## [0.13.0] - 2026-12-01
 
 ### Added
@@ -669,7 +687,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.13.1...HEAD
+[0.13.1]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.2...v0.13.0
 [0.12.2]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.0...v0.12.1

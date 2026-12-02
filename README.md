@@ -294,7 +294,7 @@ that gem is loaded, onboarding registers the widget `:onboarding_setup`.
 
 ```ruby
 RecordingStudioDashboard.register(:home) do
-  row :setup, title: "Finish your studio" do
+  row :setup, title: "dashboards.home.setup" do
     widget :onboarding_setup, span: 6, config: {
       checklist: :studio,
       link: "/onboarding/setup/studio",
@@ -306,7 +306,10 @@ end
 
 `checklist` is the registered name. The widget calls `setup_status` for that
 name and draws the items still left. It does not draw a heading. Dashboard
-owns the section title: set it with `row :setup, title: "..."`. Rows have no
+owns the section title. Pass a translation key, such as
+`title: "dashboards.home.setup"`, and put the English in the host locale.
+`I18n.t` looks that key up with no scope when the row renders. A sentence
+raises `ArgumentError`. `description:` is another key when the row needs a
 subtitle. Each item keeps its link. "See your setup" opens the full setup
 page. Pass `link` when that destination should be somewhere else.
 
@@ -435,8 +438,10 @@ Copy is looked up on the request, not when the gem loads. Admin titles,
 subtitles, widget text, summary labels, and action labels are blocks that call
 `I18n.t`. Column headings stay strings, because Recording Studio Admin prints
 `column.title` without calling it. The dashboard catalog title and description
-(`Setup checklist`, `Remaining setup items`) stay strings, because Recording
-Studio Dashboard stores them and does not call them.
+are `recording_studio.onboarding.dashboard.setup_widget.title` and
+`.description`. Dashboard 0.8 stores the key and calls `I18n.t` with no scope
+when the dashboard renders. A sentence raises `ArgumentError`. English stays
+"Setup checklist" and "Remaining setup items".
 
 Stored checklist rows, `next_step` text, and failure details are data. This gem
 does not translate them.
@@ -546,7 +551,7 @@ The dummy installs Notifications and the email channel for that code.
   Accessible `v0.58.0`, Admin `v2.20.0`, API `v1.21.2`, Attachable `v0.34.0`,
   Cache `v0.8.0`, Icons `v0.5.0`, Logs `v0.9.0`, RecordingStudio_users `v0.42.1`,
   Metrics `v0.10.0`, Moveable `v6.1.0`, Trashable `v1.3.0`, Root Switchable
-  `v0.17.0`, Flatpack `v0.2.0`. The dummy also pins Dashboard `v0.6.0`,
+  `v0.17.0`, Flatpack `v0.2.0`. The dummy also pins Dashboard `v0.8.0`,
   Notifications `v0.21.0`, and Notifications email `v0.5.4`.
   The gem does not depend on Dashboard.
   Dummy omits Terms and Publishable until Terms ships a core 7 tag.
