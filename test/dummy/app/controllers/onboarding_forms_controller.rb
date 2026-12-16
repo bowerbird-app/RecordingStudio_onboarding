@@ -34,9 +34,13 @@ class OnboardingFormsController < ApplicationController
       return redirect_to recording_studio_onboarding.run_path(run)
     end
 
-    page.update!(title: title)
-    RecordingStudioOnboarding.mark_viewed(run, actor: current_user)
-    # complete_when may auto-advance when title includes "ready"
+    page_recording = RecordingStudio::Recording.find_by!(recordable: page)
+    revised = page_recording.root_recording.revise(page_recording, actor: current_user) do |draft|
+      draft.title = title
+    end
+    # Revise stores a new page snapshot. Point the run at that snapshot.
+    run.update!(scope: revised.reload.recordable)
+    RecordingStudioOnboarding.advance(run, from: params[:from], actor: current_user)
     redirect_to recording_studio_onboarding.run_path(run)
   end
 end

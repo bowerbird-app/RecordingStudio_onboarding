@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - User-facing onboarding steps use a 32rem page frame. Admin screens stay at 48rem.
 - `PageFrameComponent` takes `width` and defaults to `48rem`. Pass
   `PageFrameComponent::STEP_WIDTH` (`32rem`) for a step screen.
+- The dummy press kit image step submits with one button, Save and continue.
+  The shell does not add a second Continue. `complete_when` still advances
+  that step on render when the page title includes "ready".
 
 ### Upgrade notes
 - No migration and no new dependency.
