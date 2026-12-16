@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- User-facing onboarding steps use a 32rem page frame. Admin screens stay at 48rem.
+- `PageFrameComponent` takes `width` and defaults to `48rem`. Pass
+  `PageFrameComponent::STEP_WIDTH` (`32rem`) for a step screen.
+
+### Upgrade notes
+- No migration and no new dependency.
+- A layout that renders `PageFrameComponent` with no `width` stays at 48rem.
+- `recording_studio_onboarding/card_shell` passes `32rem`. Copy that `width`
+  if a host layout replaced the card shell and should match the step screens.
+
 ## [0.13.1] - 2026-12-01
 
 ### Changed

@@ -14,7 +14,9 @@
   </head>
   <body class="m-0 min-h-screen bg-[var(--surface-page-background-color)] text-[var(--surface-content-color)]">
     <main class="flex min-h-screen w-full items-start justify-center">
-      <%= render RecordingStudioOnboarding::PageFrameComponent.new do %>
+      <%= render RecordingStudioOnboarding::PageFrameComponent.new(
+            width: RecordingStudioOnboarding::PageFrameComponent::STEP_WIDTH
+          ) do %>
         <%= yield %>
       <% end %>
     </main>

@@ -25,7 +25,8 @@ user-facing flow.
 - **Card UI** — `RunComponent`, `CardShellComponent`, permanent chrome
   (`ChromeComponent` Back / Skip text links), line `ProgressComponent`,
   bottom `ControlsComponent` with left/right/full Continue, default
-  `PageComponent` (splash / top-card / plain), shared `PageFrameComponent`
+  `PageComponent` (splash / top-card / plain), and `PageFrameComponent`
+  (32rem on step screens, 48rem on admin screens)
 - **Engine routes** — `/onboarding/runs/:uuid` (+ advance/back/skip/dismiss)
 - **Admin + analytics** — soft `RecordingStudioAdmin.register_*` section/screens
   for flows, card previews, runs, drop-off funnel, and provisioning
