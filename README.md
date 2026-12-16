@@ -25,7 +25,8 @@ user-facing flow.
 - **Card UI** — `RunComponent`, `CardShellComponent`, permanent chrome
   (`ChromeComponent` Back / Skip text links), line `ProgressComponent`,
   bottom `ControlsComponent` with left/right/full Continue, default
-  `PageComponent` (splash / top-card / plain), shared `PageFrameComponent`
+  `PageComponent` (splash / top-card / plain), and `PageFrameComponent`
+  (32rem on step screens, 48rem on admin screens)
 - **Engine routes** — `/onboarding/runs/:uuid` (+ advance/back/skip/dismiss)
 - **Admin + analytics** — soft `RecordingStudioAdmin.register_*` section/screens
   for flows, card previews, runs, drop-off funnel, and provisioning
@@ -189,7 +190,9 @@ Terms or Publishable.
 
 Cards post to **host** controllers. On success the host calls
 `RecordingStudioOnboarding.advance(run, from:, actor:)` then redirects back to
-the run. Optional `complete_when:` auto-advances on render when true.
+the run. Set `controls: []` on that step so the shell does not add a second
+Continue under the form button. Optional `complete_when:` auto-advances on
+render when true.
 
 ### Writing a card component
 

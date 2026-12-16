@@ -17,7 +17,7 @@ class HostSubmitButtonTest < ViewComponent::TestCase
     assert_includes classes, "mt-10"
     assert_includes classes, "justify-end"
     button = row.at_css("button[type='submit']")
-    assert_equal "Save title", button.text.squish
+    assert_equal "Save and continue", button.text.squish
     refute_includes button["class"].to_s.split, "w-full"
   end
 end

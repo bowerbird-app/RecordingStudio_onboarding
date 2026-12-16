@@ -78,7 +78,8 @@ class CardsRoutesTest < ActionDispatch::IntegrationTest
 
     get recording_studio_onboarding.run_path(run)
     assert_response :success
-    assert_select "[data-testid='onboarding-page-frame']"
+    assert_select "[data-testid='onboarding-page-frame'][style*='max-width: 32rem']"
+    assert_select "[data-testid='onboarding-page-frame'][style*='max-width: 48rem']", count: 0
     assert_select "[data-testid='onboarding-card-shell']"
     assert_select "[data-testid='onboarding-page'][data-layout='splash']"
     assert_select "[data-testid='onboarding-progress'][data-mode='bar']"

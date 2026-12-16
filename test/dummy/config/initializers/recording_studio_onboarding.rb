@@ -70,7 +70,7 @@ RecordingStudioOnboarding.configure do |config|
       skippable: false
     step :add_images,
       component: "Dummy::Onboarding::AddImagesComponent",
-      controls: %i[continue],
+      controls: [],
       complete_when: ->(run) { run.scope.respond_to?(:title) && run.scope.title.to_s.include?("ready") }
     step :publish,
       component: "Dummy::Onboarding::PublishComponent",

@@ -127,6 +127,8 @@ class AdminOnboardingTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-testid=onboarding-admin-preview]"
     assert_select "[data-testid=onboarding-card-shell][data-preview=true]"
+    assert_select "[data-testid=onboarding-page-frame][style*='max-width: 48rem']"
+    assert_select "[data-testid=onboarding-page-frame][style*='max-width: 32rem']", count: 0
 
     assert_equal before_runs, RecordingStudioOnboarding::FlowRun.count
     assert_equal before_progress, RecordingStudioOnboarding::StepProgress.count
