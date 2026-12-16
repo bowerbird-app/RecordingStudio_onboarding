@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.2] - 2026-12-17
+
 ### Changed
 - User-facing onboarding steps use a 32rem page frame. Admin screens stay at 48rem.
 - `PageFrameComponent` takes `width` and defaults to `48rem`. Pass
@@ -701,7 +703,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.13.1...HEAD
+[Unreleased]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.13.2...HEAD
+[0.13.2]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.13.1...v0.13.2
 [0.13.1]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.2...v0.13.0
 [0.12.2]: https://github.com/bowerbird-app/recording_studio_onboarding/compare/v0.12.1...v0.12.2
