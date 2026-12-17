@@ -4,7 +4,7 @@ require "test_helper"
 
 class RecordingStudioOnboardingTest < Minitest::Test
   def test_version_matches_release
-    assert_equal "0.13.2", ::RecordingStudioOnboarding::VERSION
+    assert_equal "0.13.3", ::RecordingStudioOnboarding::VERSION
   end
 
   def test_async_provisioning_api_is_public
@@ -430,6 +430,21 @@ class RecordingStudioOnboardingTest < Minitest::Test
     refute_includes helper, "round: true"
     refute_includes helper, "register_page_nav"
     refute_includes helper, "size: :sm"
+  end
+
+  def test_setup_default_layout_page_nav_button_group_uses_md
+    layout = File.read(
+      File.expand_path("../app/setup_layout/recording_studio/shared/_default_layout.html.erb", __dir__)
+    )
+    button_group = layout[/page_nav_button_group\([\s\S]*?collapse: :menu\n  \)/]
+    assert button_group
+
+    %w[primary secondary destructive].each do |role|
+      assert_includes button_group, "#{role}: {style: :ghost, size: :md}"
+    end
+    assert_includes button_group, "variant: :outlined"
+    assert_includes button_group, "collapse: :menu"
+    refute_includes button_group, "size: :sm"
   end
 
   def test_terms_dependent_examples_skip_with_a_bundle_message
