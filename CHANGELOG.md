@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.3] - 2026-12-17
+
+### Fixed
+- Setup layout `page_nav_button_group` uses `size: :md` for `primary`,
+  `secondary`, and `destructive`. FlatPack 0.3.8 shrank `:sm` buttons. The
+  PageNav back button stayed `:md`.
+
+### Upgrade notes
+- No migration and no dependency change.
+- A host that copied `app/setup_layout/recording_studio/shared/_default_layout.html.erb`
+  should set those three styles to `size: :md`. `style: :ghost`,
+  `variant: :outlined`, and `collapse: :menu` stay the same.
+
 ## [0.13.2] - 2026-12-17
 
 ### Changed
